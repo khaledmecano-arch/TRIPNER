@@ -94,7 +94,7 @@ public class MainActivity extends Activity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean weighing = false;
     private boolean proximityEnabled = false;
-    private boolean proximityeAlerted = false;
+    private boolean proximityAlerted = false;
     private boolean activityResumed = false;
     private int farSamples = 0;
     private int lastRssi = -100;
@@ -242,9 +242,9 @@ public class MainActivity extends Activity {
         root.addView(hero, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         TextView title = heading("THE RUNNER");
         root.addView(title);
-        TextView sub = text(isConnected() ? "Valise connectée" : "Commande Bluetooth indépendante", 13, MUTED);
+        TextView sub = text(isConnected() ? "Valise connectÃ©e" : "Commande Bluetooth indÃ©pendante", 13, MUTED);
         root.addView(sub);
-        Button connect = action(isConnected() ? "CONNECTÉE" : "CONNECTER LA VALISE", true);
+        Button connect = action(isConnected() ? "CONNECTÃ‰E" : "CONNECTER LA VALISE", true);
         connect.setOnClickListener(v -> startScan());
         root.addView(connect);
         if (isConnected()) {
@@ -264,21 +264,21 @@ public class MainActivity extends Activity {
         root.addView(hero, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(250)));
         TextView title = heading("RUNNER");
         root.addView(title);
-        connectionLabel = text(isConnected() ? "● CONNECTÉE" : "○ DÉCONNECTÉE", 13, isConnected() ? CYAN : MUTED);
+        connectionLabel = text(isConnected() ? "â— CONNECTÃ‰E" : "â—‹ DÃ‰CONNECTÃ‰E", 13, isConnected() ? CYAN : MUTED);
         root.addView(connectionLabel);
-        Button lock = action("VERROUILLAGE AVANT / ARRIÈRE", true);
+        Button lock = action("VERROUILLAGE AVANT / ARRIÃˆRE", true);
         lock.setOnClickListener(v -> showLockScreen()); root.addView(lock);
-        Button weigh = action("PESÉE ET CALIBRAGE", false);
+        Button weigh = action("PESÃ‰E ET CALIBRAGE", false);
         weigh.setOnClickListener(v -> showWeightScreen()); root.addView(weigh);
         proximityButton = action(
-        proximityEnabled ? "ALERTE 10 M : ACTIVÉE" : "ALERTE 10 M : DÉSACTIVÉE",
+        proximityEnabled ? "ALERTE 10 M : ACTIVÃ‰E" : "ALERTE 10 M : DÃ‰SACTIVÃ‰E",
         false
 );
 proximityButton.setOnClickListener(v -> showProximityScreen());
 root.addView(proximityButton);
         Button morse = action("CODE MORSE", false);
         morse.setOnClickListener(v -> showMorseScreen()); root.addView(morse);
-        Button map = action("LOCALISATION — GOOGLE MAPS", false);
+        Button map = action("LOCALISATION â€” GOOGLE MAPS", false);
         map.setOnClickListener(v -> openGoogleMaps()); root.addView(map);
         Button reconnect = action("RECHERCHER RUNNER", false);
         reconnect.setOnClickListener(v -> startScan()); root.addView(reconnect);
@@ -287,14 +287,14 @@ root.addView(proximityButton);
 
     private void showLockScreen() {
         LinearLayout root = page();
-        addHeader(root, "ÉTAT DES DEUX VERROUS");
+        addHeader(root, "Ã‰TAT DES DEUX VERROUS");
         LinearLayout c = card();
        backStateLabel = text("BACK : " + lockText(sideLocked), 17, WHITE);
 c.addView(backStateLabel);
 root.addView(c);
 
 backLockButton = action(
-        sideLocked ? "DÉVERROUILLER BACK" : "VERROUILLER BACK",
+        sideLocked ? "DÃ‰VERROUILLER BACK" : "VERROUILLER BACK",
         true
 );
 backLockButton.setOnClickListener(v -> setSideLock(!sideLocked));
@@ -305,12 +305,12 @@ s.addView(sideStateLabel);
 root.addView(s);
 
 sideLockButton = action(
-        backLocked ? "DÉVERROUILLER SIDE" : "VERROUILLER SIDE",
+        backLocked ? "DÃ‰VERROUILLER SIDE" : "VERROUILLER SIDE",
         true
 );
 sideLockButton.setOnClickListener(v -> setBackLock(!backLocked));
 root.addView(sideLockButton);
-        Button refresh = action("LIRE L'ÉTAT RÉEL DES VERROUS", false);
+        Button refresh = action("LIRE L'Ã‰TAT RÃ‰EL DES VERROUS", false);
         refresh.setOnClickListener(v -> queryLockStatus()); root.addView(refresh);
         Button back = action("RETOUR", false);
         back.setOnClickListener(v -> showMainMenu()); root.addView(back);
@@ -319,43 +319,43 @@ root.addView(sideLockButton);
         if (isConnected()) queryLockStatus();
     }
 
-    private String lockText(boolean locked) { return locked ? "VERROUILLÉ" : "OUVERT"; }
+    private String lockText(boolean locked) { return locked ? "VERROUILLÃ‰" : "OUVERT"; }
 
    private void updateLockUi() {
     if (backStateLabel != null) {
         backStateLabel.setText("BACK : " +
-                (lockStateKnown ? lockText(sideLocked) : "ÉTAT INCONNU"));
+                (lockStateKnown ? lockText(sideLocked) : "Ã‰TAT INCONNU"));
     }
 
     if (sideStateLabel != null) {
         sideStateLabel.setText("SIDE : " +
-                (lockStateKnown ? lockText(backLocked) : "ÉTAT INCONNU"));
+                (lockStateKnown ? lockText(backLocked) : "Ã‰TAT INCONNU"));
     }
 
     if (backLockButton != null) {
         backLockButton.setText(sideLocked
-                ? "DÉVERROUILLER BACK" : "VERROUILLER BACK");
+                ? "DÃ‰VERROUILLER BACK" : "VERROUILLER BACK");
         backLockButton.setEnabled(isConnected() && lockStateKnown);
     }
 
     if (sideLockButton != null) {
         sideLockButton.setText(backLocked
-                ? "DÉVERROUILLER SIDE" : "VERROUILLER SIDE");
+                ? "DÃ‰VERROUILLER SIDE" : "VERROUILLER SIDE");
         sideLockButton.setEnabled(isConnected() && lockStateKnown);
     }
 }
 
     private void showWeightScreen() {
         LinearLayout root = page();
-        addHeader(root, "PESÉE RUNNER — FIRMWARE 30");
+        addHeader(root, "PESÃ‰E RUNNER â€” FIRMWARE 30");
         LinearLayout c = card();
         weightLabel = text(weightTextValue, 34, WHITE);
         weightLabel.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         c.addView(weightLabel);
         root.addView(c);
-        weightStartButton = action(weighing ? "ARRÊTER LA PESÉE" : "DÉMARRER LA PESÉE", true);
+        weightStartButton = action(weighing ? "ARRÃŠTER LA PESÃ‰E" : "DÃ‰MARRER LA PESÃ‰E", true);
         weightStartButton.setOnClickListener(v -> startOrStopWeighing()); root.addView(weightStartButton);
-        Button calibrate = action("CALIBRER LA PESÉE", false);
+        Button calibrate = action("CALIBRER LA PESÃ‰E", false);
         calibrate.setOnClickListener(v -> calibrateWeight()); root.addView(calibrate);
         Button back = action("RETOUR", false);
         back.setOnClickListener(v -> showMainMenu()); root.addView(back);
@@ -364,7 +364,7 @@ root.addView(sideLockButton);
 
     private void showMorseScreen() {
         LinearLayout root = page();
-        addHeader(root, "CODE MORSE — 4 CHIFFRES");
+        addHeader(root, "CODE MORSE â€” 4 CHIFFRES");
         TextView info = text("Code actuel : " + morseCode, 17, WHITE);
         morseLabel = info;
         root.addView(info);
@@ -397,10 +397,10 @@ root.addView(sideLockButton);
 
    private void showProximityScreen() {
     LinearLayout root = page();
-    addHeader(root, "ALERTE DE PROXIMITÉ — 10 M");
+    addHeader(root, "ALERTE DE PROXIMITÃ‰ â€” 10 M");
 
     proximityLabel = text(
-            proximityEnabled ? "ALERTE ACTIVÉE" : "ALERTE DÉSACTIVÉE",
+            proximityEnabled ? "ALERTE ACTIVÃ‰E" : "ALERTE DÃ‰SACTIVÃ‰E",
             20, CYAN
     );
     root.addView(proximityLabel);
@@ -410,14 +410,14 @@ root.addView(sideLockButton);
     root.addView(distanceLabel);
 
     proximityToggleButton = action(
-            proximityEnabled ? "DÉSACTIVER L'ALERTE" : "ACTIVER L'ALERTE",
+            proximityEnabled ? "DÃ‰SACTIVER L'ALERTE" : "ACTIVER L'ALERTE",
             true
     );
     proximityToggleButton.setOnClickListener(v -> toggleProximity());
     root.addView(proximityToggleButton);
 
     TextView note = text(
-            "Alerte lorsque RUNNER semble dépasser 10 mètres. " +
+            "Alerte lorsque RUNNER semble dÃ©passer 10 mÃ¨tres. " +
             "La surveillance utilise la connexion Bluetooth active. " +
             "L'application doit rester au premier plan.",
             12, MUTED
@@ -432,9 +432,9 @@ root.addView(sideLockButton);
 }
 
     private String distanceText() {
-        if (!isConnected()) return "Valise non connectée";
-        if (estimatedDistance < 0) return "Mesure de proximité en attente…";
-        return String.format(Locale.FRANCE, "Distance estimée : %.1f m  (RSSI %d dBm)", estimatedDistance, lastRssi);
+        if (!isConnected()) return "Valise non connectÃ©e";
+        if (estimatedDistance < 0) return "Mesure de proximitÃ© en attenteâ€¦";
+        return String.format(Locale.FRANCE, "Distance estimÃ©e : %.1f m  (RSSI %d dBm)", estimatedDistance, lastRssi);
     }
 
     // ------------------------- Permissions -------------------------
@@ -466,16 +466,16 @@ root.addView(sideLockButton);
     @SuppressLint("MissingPermission")
     private void startScan() {
         if (!hasScanPermission()) { requestPermissionsIfNeeded(); toast("Autorise Bluetooth et localisation pour continuer."); return; }
-        if (adapter == null || !adapter.isEnabled()) { toast("Active le Bluetooth du téléphone."); return; }
+        if (adapter == null || !adapter.isEnabled()) { toast("Active le Bluetooth du tÃ©lÃ©phone."); return; }
         closeGatt();
         BluetoothLeScanner scanner = adapter.getBluetoothLeScanner();
         if (scanner == null) { toast("Scanner Bluetooth indisponible."); return; }
-        toast("Recherche de RUNNER…");
+        toast("Recherche de RUNNERâ€¦");
         showConnectionScreen();
         scanner.startScan(scanCallback);
         handler.postDelayed(() -> {
             try { scanner.stopScan(scanCallback); } catch (Exception ignored) { }
-            if (gatt == null) toast("RUNNER non trouvée. Réessaie près de la valise.");
+            if (gatt == null) toast("RUNNER non trouvÃ©e. RÃ©essaie prÃ¨s de la valise.");
         }, 12000);
     }
 
@@ -488,7 +488,7 @@ root.addView(sideLockButton);
             if ((name != null && name.equalsIgnoreCase("RUNNER")) || RUNNER_MAC.equalsIgnoreCase(device.getAddress())) {
                 BluetoothLeScanner scanner = adapter.getBluetoothLeScanner();
                 if (scanner != null) try { scanner.stopScan(this); } catch (Exception ignored) { }
-                runOnUiThread(() -> toast("RUNNER trouvée — connexion…"));
+                runOnUiThread(() -> toast("RUNNER trouvÃ©e â€” connexionâ€¦"));
                 gatt = device.connectGatt(MainActivity.this, false, gattCallback, BluetoothDevice.TRANSPORT_LE);
             }
         }
@@ -501,7 +501,7 @@ root.addView(sideLockButton);
         @SuppressLint("MissingPermission")
         @Override public void onConnectionStateChange(BluetoothGatt bluetoothGatt, int status, int newState) {
             if (newState == BluetoothProfile.STATE_CONNECTED) {
-                runOnUiThread(() -> toast("Bluetooth connecté — lecture des services…"));
+                runOnUiThread(() -> toast("Bluetooth connectÃ© â€” lecture des servicesâ€¦"));
                 bluetoothGatt.discoverServices();
             } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
                 stopWeighing();
@@ -509,7 +509,7 @@ root.addView(sideLockButton);
                if (proximityEnabled && !proximityAlerted) {
     proximityAlerted = true;
     sendAlert(
-            "RUNNER — CONNEXION PERDUE",
+            "RUNNER â€” CONNEXION PERDUE",
             "La connexion Bluetooth avec la valise est interrompue."
     );
 }
@@ -518,18 +518,18 @@ root.addView(sideLockButton);
                 writeQueue.clear();
                 writing = false;
                 if (gatt == bluetoothGatt) gatt = null;
-                runOnUiThread(() -> { toast("RUNNER déconnectée."); showConnectionScreen(); });
+                runOnUiThread(() -> { toast("RUNNER dÃ©connectÃ©e."); showConnectionScreen(); });
             }
         }
 
         @SuppressLint("MissingPermission")
         @Override public void onServicesDiscovered(BluetoothGatt bluetoothGatt, int status) {
-            if (status != BluetoothGatt.GATT_SUCCESS) { runOnUiThread(() -> toast("Échec de découverte des services.")); return; }
+            if (status != BluetoothGatt.GATT_SUCCESS) { runOnUiThread(() -> toast("Ã‰chec de dÃ©couverte des services.")); return; }
             BluetoothGattService service = bluetoothGatt.getService(SERVICE_UUID);
             if (service == null) { runOnUiThread(() -> toast("Service FE20 introuvable.")); return; }
             commandChar = service.getCharacteristic(FE22_UUID);
             fe21Char = service.getCharacteristic(FE21_UUID);
-            if (commandChar == null) { runOnUiThread(() -> toast("Caractéristique FE22 introuvable.")); return; }
+            if (commandChar == null) { runOnUiThread(() -> toast("CaractÃ©ristique FE22 introuvable.")); return; }
             descriptorQueue.clear();
             UUID[] notifyIds = new UUID[]{FE22_UUID, FE23_UUID, FE25_UUID, FE27_UUID, FE21_UUID};
             for (UUID id : notifyIds) {
@@ -546,7 +546,7 @@ root.addView(sideLockButton);
                     descriptorQueue.add(d);
                 }
             }
-            runOnUiThread(() -> { toast("RUNNER connectée."); showMainMenu(); });
+            runOnUiThread(() -> { toast("RUNNER connectÃ©e."); showMainMenu(); });
             if (proximityEnabled && activityResumed) {
     handler.removeCallbacks(rssiRunnable);
     handler.post(rssiRunnable);
@@ -557,7 +557,7 @@ root.addView(sideLockButton);
         @SuppressLint("MissingPermission")
         @Override public void onDescriptorWrite(BluetoothGatt bluetoothGatt, BluetoothGattDescriptor descriptor, int status) {
             if (status != BluetoothGatt.GATT_SUCCESS) {
-                runOnUiThread(() -> toast("Notification BLE non activée : " + status));
+                runOnUiThread(() -> toast("Notification BLE non activÃ©e : " + status));
             }
             writeNextDescriptor(bluetoothGatt);
         }
@@ -574,7 +574,7 @@ root.addView(sideLockButton);
         @SuppressLint("MissingPermission")
         @Override public void onCharacteristicWrite(BluetoothGatt bluetoothGatt, BluetoothGattCharacteristic characteristic, int status) {
             writing = false;
-            if (status != BluetoothGatt.GATT_SUCCESS) runOnUiThread(() -> toast("Écriture BLE refusée : " + status));
+            if (status != BluetoothGatt.GATT_SUCCESS) runOnUiThread(() -> toast("Ã‰criture BLE refusÃ©e : " + status));
             pumpWriteQueue();
         }
 
@@ -585,7 +585,7 @@ public void onReadRemoteRssi(BluetoothGatt bluetoothGatt,
 
     lastRssi = rssi;
 
-    // Estimation indicative, à calibrer avec la valise.
+    // Estimation indicative, Ã  calibrer avec la valise.
     estimatedDistance =
             (float) Math.pow(10.0, (-59.0 - rssi) / 20.0);
 
@@ -596,8 +596,8 @@ public void onReadRemoteRssi(BluetoothGatt bluetoothGatt,
             if (farSamples >= 3 && !proximityAlerted) {
                 proximityAlerted = true;
                 sendAlert(
-                        "RUNNER — ALERTE DISTANCE",
-                        "La valise semble être à plus de 10 mètres !"
+                        "RUNNER â€” ALERTE DISTANCE",
+                        "La valise semble Ãªtre Ã  plus de 10 mÃ¨tres !"
                 );
             }
         } else if (estimatedDistance < 8.5f) {
@@ -641,14 +641,14 @@ public void onReadRemoteRssi(BluetoothGatt bluetoothGatt,
                 } else {
                     lockStateKnown = false;
                     updateLockUi();
-                    toast("État du verrou non confirmé par la valise.");
+                    toast("Ã‰tat du verrou non confirmÃ© par la valise.");
                 }
             } else if (decoded.length >= 4 && decoded[0] == 2 && decoded[1] == 1) {
                 int raw = ((decoded[2] & 0xff) << 8) | (decoded[3] & 0xff);
                 weightTextValue = String.format(Locale.US, "%.3f kg", raw / 1000.0f);
                 if (weightLabel != null) weightLabel.setText(weightTextValue);
             } else if (decoded.length >= 3 && decoded[0] == 2 && decoded[1] == 2) {
-                toast(decoded[2] == 1 ? "Calibrage confirmé par RUNNER." : "Calibrage non confirmé.");
+                toast(decoded[2] == 1 ? "Calibrage confirmÃ© par RUNNER." : "Calibrage non confirmÃ©.");
             } else if (decoded.length >= 6 && decoded[0] == 11) {
                 if (decoded[1] == 0) {
                     morseCode = "" + (decoded[2] & 0xff) + (decoded[3] & 0xff) + (decoded[4] & 0xff) + (decoded[5] & 0xff);
@@ -656,7 +656,7 @@ public void onReadRemoteRssi(BluetoothGatt bluetoothGatt,
                     if (morseLabel != null) morseLabel.setText("Code actuel : " + morseCode);
                     if (morseInputs != null) for (int i = 0; i < 4; i++) morseInputs[i].setText(String.valueOf(morseCode.charAt(i)));
                 } else if (decoded[1] == 1) {
-                    toast("Nouveau code Morse accepté par RUNNER.");
+                    toast("Nouveau code Morse acceptÃ© par RUNNER.");
                 }
             }
         });
@@ -716,7 +716,7 @@ public void onReadRemoteRssi(BluetoothGatt bluetoothGatt,
         writing = true;
         if (!gatt.writeCharacteristic(commandChar)) {
             writing = false;
-            runOnUiThread(() -> toast("Le téléphone a refusé l'écriture FE22."));
+            runOnUiThread(() -> toast("Le tÃ©lÃ©phone a refusÃ© l'Ã©criture FE22."));
             handler.postDelayed(this::pumpWriteQueue, 120);
         }
     }
@@ -731,7 +731,7 @@ public void onReadRemoteRssi(BluetoothGatt bluetoothGatt,
 
     private void setBackLock(boolean lock) {
         if (!isConnected()) { toast("Connecte d'abord RUNNER."); return; }
-        if (!lockStateKnown) { queryLockStatus(); toast("Lecture de l'état des verrous… réessaie dans un instant."); return; }
+        if (!lockStateKnown) { queryLockStatus(); toast("Lecture de l'Ã©tat des verrousâ€¦ rÃ©essaie dans un instant."); return; }
         boolean side = sideLocked;
         sendFe22(new byte[]{1, (byte) (lock ? 1 : 0), (byte) (side ? 1 : 0)});
         lockStateKnown = false;
@@ -741,7 +741,7 @@ public void onReadRemoteRssi(BluetoothGatt bluetoothGatt,
 
     private void setSideLock(boolean lock) {
         if (!isConnected()) { toast("Connecte d'abord RUNNER."); return; }
-        if (!lockStateKnown) { queryLockStatus(); toast("Lecture de l'état des verrous… réessaie dans un instant."); return; }
+        if (!lockStateKnown) { queryLockStatus(); toast("Lecture de l'Ã©tat des verrousâ€¦ rÃ©essaie dans un instant."); return; }
         boolean back = backLocked;
         sendFe22(new byte[]{1, (byte) (back ? 1 : 0), (byte) (lock ? 1 : 0)});
         lockStateKnown = false;
@@ -755,7 +755,7 @@ public void onReadRemoteRssi(BluetoothGatt bluetoothGatt,
         if (!isConnected()) { toast("Connecte d'abord RUNNER."); return; }
         if (weighing) { stopWeighing(); return; }
         weighing = true;
-        if (weightStartButton != null) weightStartButton.setText("ARRÊTER LA PESÉE");
+        if (weightStartButton != null) weightStartButton.setText("ARRÃŠTER LA PESÃ‰E");
         sendFe22(new byte[]{2, 0});
         handler.postDelayed(weightRunnable, 1000);
     }
@@ -763,11 +763,11 @@ public void onReadRemoteRssi(BluetoothGatt bluetoothGatt,
     private void stopWeighing() {
         weighing = false;
         handler.removeCallbacks(weightRunnable);
-        if (weightStartButton != null) weightStartButton.setText("DÉMARRER LA PESÉE");
+        if (weightStartButton != null) weightStartButton.setText("DÃ‰MARRER LA PESÃ‰E");
     }
 
     private void calibrateWeight() {
-        if (!weighing) { toast("Démarre d'abord la pesée."); return; }
+        if (!weighing) { toast("DÃ©marre d'abord la pesÃ©e."); return; }
         new AlertDialog.Builder(this)
                 .setTitle("Calibrage")
                 .setMessage("Pose la valise vide sur une surface plane avant de continuer.")
@@ -786,7 +786,7 @@ public void onReadRemoteRssi(BluetoothGatt bluetoothGatt,
         for (int i = 0; i < 4; i++) {
             String value = morseInputs[i].getText().toString().trim();
             if (value.length() != 1 || value.charAt(0) < '0' || value.charAt(0) > '9') {
-                toast("Chaque case doit contenir un chiffre de 0 à 9."); return;
+                toast("Chaque case doit contenir un chiffre de 0 Ã  9."); return;
             }
             digits[i] = value.charAt(0) - '0';
         }
@@ -815,25 +815,25 @@ public void onReadRemoteRssi(BluetoothGatt bluetoothGatt,
     }
 
     if (proximityEnabled && !isConnected()) {
-        toast("Connecte RUNNER pour surveiller la proximité.");
+        toast("Connecte RUNNER pour surveiller la proximitÃ©.");
     }
 
     if (proximityButton != null) {
         proximityButton.setText(proximityEnabled
-                ? "ALERTE 10 M : ACTIVÉE"
-                : "ALERTE 10 M : DÉSACTIVÉE");
+                ? "ALERTE 10 M : ACTIVÃ‰E"
+                : "ALERTE 10 M : DÃ‰SACTIVÃ‰E");
     }
 
     if (proximityToggleButton != null) {
         proximityToggleButton.setText(proximityEnabled
-                ? "DÉSACTIVER L'ALERTE"
+                ? "DÃ‰SACTIVER L'ALERTE"
                 : "ACTIVER L'ALERTE");
     }
 
     if (proximityLabel != null) {
         proximityLabel.setText(proximityEnabled
-                ? "ALERTE ACTIVÉE"
-                : "ALERTE DÉSACTIVÉE");
+                ? "ALERTE ACTIVÃ‰E"
+                : "ALERTE DÃ‰SACTIVÃ‰E");
     }
 }
 
@@ -863,10 +863,10 @@ public void onReadRemoteRssi(BluetoothGatt bluetoothGatt,
         if (Build.VERSION.SDK_INT >= 26) {
             NotificationChannel channel = new NotificationChannel(
         NOTIFICATION_CHANNEL,
-        "RUNNER Proximité",
+        "RUNNER ProximitÃ©",
         NotificationManager.IMPORTANCE_HIGH
 );
-channel.setDescription("Alertes sonores de proximité RUNNER");
+channel.setDescription("Alertes sonores de proximitÃ© RUNNER");
             NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
             if (nm != null) nm.createNotificationChannel(channel);
         }
@@ -879,7 +879,7 @@ channel.setDescription("Alertes sonores de proximité RUNNER");
         if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
                 checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             requestPermissionsIfNeeded();
-            toast("Autorise la localisation du téléphone puis réessaie.");
+            toast("Autorise la localisation du tÃ©lÃ©phone puis rÃ©essaie.");
             return;
         }
         Location best = null;
@@ -894,15 +894,15 @@ channel.setDescription("Alertes sonores de proximité RUNNER");
         } catch (Exception ignored) { }
         Uri uri;
         if (best != null) {
-            String q = String.format(Locale.US, "%.6f,%.6f(RUNNER - dernière position du téléphone)", best.getLatitude(), best.getLongitude());
+            String q = String.format(Locale.US, "%.6f,%.6f(RUNNER - derniÃ¨re position du tÃ©lÃ©phone)", best.getLatitude(), best.getLongitude());
             uri = Uri.parse("geo:" + best.getLatitude() + "," + best.getLongitude() + "?q=" + Uri.encode(q));
         } else {
-            uri = Uri.parse("geo:0,0?q=" + Uri.encode("RUNNER - position à enregistrer"));
+            uri = Uri.parse("geo:0,0?q=" + Uri.encode("RUNNER - position Ã  enregistrer"));
         }
         try { startActivity(new Intent(Intent.ACTION_VIEW, uri).setPackage("com.google.android.apps.maps")); }
         catch (Exception noMaps) {
             try { startActivity(new Intent(Intent.ACTION_VIEW, uri)); }
-            catch (Exception e) { toast("Google Maps n'est pas disponible sur ce téléphone."); }
+            catch (Exception e) { toast("Google Maps n'est pas disponible sur ce tÃ©lÃ©phone."); }
         }
     }
 
@@ -943,4 +943,5 @@ protected void onPause() {
         closeGatt();
         super.onDestroy();
     }
+}
 }
